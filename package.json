@@ -6,7 +6,9 @@
   "description": "Full React + Vite Morpheus / Matrix Construct dashboard for longdenjay00-sketch/dotfiles",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "test": "bash tests/run_tests.sh",
+    "build": "npm test && vite build",
+    "build:only": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {

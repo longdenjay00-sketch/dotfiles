@@ -1,7 +1,10 @@
-name: Deploy Dotfiles Dashboard to GitHub Pages
+name: Test & Deploy Dotfiles Dashboard to GitHub Pages
 
 on:
   push:
+    branches:
+      - main
+  pull_request:
     branches:
       - main
   workflow_dispatch:
@@ -12,7 +15,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: 'pages'
+  group: 'pages-${{ github.ref }}'
   cancel-in-progress: true
 
 jobs:
@@ -22,6 +25,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install shell lint & syntax tools
+        run: sudo apt-get update && sudo apt-get install -y shellcheck zsh
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -30,18 +36,21 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build with Vite
+      - name: Run dotfiles test suite & build Vite dashboard
         run: npm run build
 
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: './dist'
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
