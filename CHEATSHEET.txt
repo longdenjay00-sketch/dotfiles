@@ -1,0 +1,44 @@
+┌──────────────────────────────────────────────────────────────────────────┐
+│  MORPHEUS // NEBUCHADNEZZAR CONSTRUCT — DOTFILES CHEATSHEET              │
+└──────────────────────────────────────────────────────────────────────────┘
+
+[1] RUNTIMES (RED PILL VS BLUE PILL)
+  Blue Pill (Termux Host)   : ~/.termux/termux.properties, ~/.bashrc
+    deb | kali              : Enter Kali/Debian PRoot container
+    termux-reload-settings  : Reload termux.properties changes
+  Red Pill (Kali / Guest)   : ~/.zshrc, ~/.bashrc, ~/.profile, ~/.gitconfig
+    morpheus                : Print Construct arch, runtime & harness status
+    pydocs-extract [zip]    : Extract offline Python docs archive
+
+[2] SHELL & PROMPT CONTROLS
+  KALI_PROMPT_HOST=<name>   : Override host label in root㉿kali prompt
+  Ctrl+P (zsh)              : Toggle twoline / oneline Kali prompt
+  ll / la / l               : ls -l / ls -A / ls -CF (colorized)
+
+[3] PHYSICAL DVORAK KEYBOARD & TMUX QUICK-REF
+  Android HW Keyboard       : Settings -> System -> Physical Keyboard -> Dvorak
+  Termux Sessions           : Ctrl+t (new) | Ctrl+1/2 (prev/next) | Ctrl+n (rename)
+  tmux Prefix               : Ctrl+b
+    Ctrl+b c / d / z / w    : New window / Detach / Zoom pane / Pick window
+    Ctrl+b Left / Right     : Switch pane left / right
+  Back Key (Android)        : Mapped to Escape (exits Vim/Zsh insert mode)
+
+[4] MORPHEUS AI HARNESSES (agents/)
+  ~/AGENTS.md               : Shared Morpheus operator rules (OpenCode, Codex)
+  ~/.gemini/GEMINI.md       : Antigravity (agy) persona & rules
+  ~/.grok/GROK.md           : Grok CLI workspace rules
+  ~/.grok/personas/Morpheus.toml : Grok Morpheus persona
+
+[5] JOHNNY DECIMAL SPINE (00–91)
+  00_INBOX    Landing zone          50_OPS      sshd, wake-lock, Termux:X11
+  10_DEV      Code & projects       55_INFRA    Live symlinked dotfiles
+  20_MEDIA    Media & renders       60_TEMPLATES Reusable scaffolds
+  30_DOCS     Notes & manuals       70_BACKUP   Dated config snapshots
+  40_BUSINESS Ops & client files    80_ARCHIVE  Cold storage (debian.tar)
+  90_VAULT    Secrets (chmod 700)   91_OBSIDIAN Knowledge graph
+
+[6] SAFETY GUARANTEES
+  * Active symlinks (55_INFRA/dotfiles, 00_INBOX..91_OBSIDIAN) are NEVER broken.
+  * Existing differing regular files are backed up to ~/.dotfiles_backup/<ts>/.
+  * Zero secrets, keys, tokens, or history files are ever tracked in Git.
+────────────────────────────────────────────────────────────────────────────
